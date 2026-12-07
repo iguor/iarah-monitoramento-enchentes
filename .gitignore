@@ -1,0 +1,50 @@
+.venv/
+__pycache__/
+.streamlit/secrets.toml
+*service-account*.json
+*.pyc
+ia/Masks_RGB_TCC/
+.venv-otimizar/
+.venv-api/
+.venv-analise/
+# Folhas da Etapa 1 da análise de campo (miniaturas; ficam só no PC)
+analise_campo/saidas/etapa1_t0.png
+analise_campo/saidas/etapa1_quedas.png
+analise_campo/saidas/etapa1_enquadramento.png
+analise_campo/saidas/etapa1_amostras.csv
+
+# Ambientes, configurações locais e credenciais
+venv/
+.env
+.env.*
+!.env.example
+*firebase-adminsdk*.json
+
+# Dados gerados durante a execução (preserva os exemplos versionados)
+runtime/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Ferramentas de teste e sistema operacional
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+
+# Configura��o pessoal do atalho Windows
+deploy/windows/config.local.json
+
+# Pesos do modelo final (492 MB): ficam no Release modelo-final-2026-10-28, nunca no Git
+ia/modelo_final_keras/model.weights.h5
+
+# Fontes em Markdown dos manuais (a versao publicada esta em docs/manuais/, em PDF)
+manual/
+
+# Imagens de treinamento de terceiros: obter nas fontes listadas em ia/DADOS.md
+ia/Imagens/

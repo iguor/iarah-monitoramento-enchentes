@@ -1,0 +1,153 @@
+FUNCIONAMENTO DO SISTEMA DE MONITORAMENTO DE ENCHENTES
+Atualização: 09/10/2026 — integração local da IA IARAH
+
+1. VISÃO GERAL
+
+O sistema possui quatro partes: módulo de IA, coletor da Raspberry, API local e
+painel Streamlit. O Firebase e o envio de notificações externas ainda não estão
+configurados. O código de captura CSI existe, mas não foi testado com uma câmera.
+A demonstração atual pode ser feita inteiramente no Windows, com imagens locais.
+
+Fluxo: imagem -> segmentação U-Net -> cálculo geométrico calibrado -> SQLite ->
+fila de envio -> API -> Home, Dashboard e Logs.
+
+O modelo identifica regiões; ele não fornece centímetros diretamente. A conversão
+depende de escala, referência e região de interesse adequadas à câmera/cena.
+A existência de uma máscara não comprova que a altura da água está correta.
+
+2. EXECUÇÃO
+
+Na pasta principal, abrir Iniciar IA local.cmd. A API usa a porta 8010 e o painel
+usa http://localhost:8510. O dispositivo desta bancada é laboratorio-ia. Ctrl+C
+no terminal encerra os serviços locais iniciados pelo atalho.
+
+Esse modo não inicia coletor nem túnel SSH. Também não modifica os serviços da
+Raspberry ou a chave usada para acessá-la. O ambiente Python fica em ia/.venv.
+
+Para consultar a Raspberry, manter o fluxo anterior com túnel 8001 -> 8000 e
+MONITORAMENTO_API_URL=http://127.0.0.1:8001. A API e o coletor rodam por systemd.
+Parar somente a API mantém a coleta local e acumula pendências; parar o coletor
+interrompe novas medições. Fechar o túnel afeta a consulta no Windows.
+
+3. TELAS
+
+Login: e-mail/senha; erro retorna Acesso não permitido. O backend de contas é
+local à sessão do protótipo. Administradores e visitantes possuem permissões
+diferentes. Ainda não se trata de Firebase Authentication.
+
+Home: últimas imagens recebidas, limite, totais, comunicação, máscara e tempo
+de inferência quando disponíveis. Dados de hardware vêm do heartbeat do coletor.
+
+Dashboard: histórico de nível e limite; padrão de 24 horas; seleção de período e
+origem; exportação CSV e últimos registros. Consulta automática a cada 10 segundos
+no modo conectado. Cada leitura conserva seu limite histórico.
+
+Informações do Dispositivo: último sinal, intervalo, temperatura disponível,
+pendências, armazenamento, fonte, estado observado da câmera e última falha.
+Uma API online não comprova que há captura ativa. Upload local não gera heartbeat
+de um coletor que não está em execução.
+
+Logs: medições recebidas, acessos locais ao painel e alertas registrados pelo
+coletor. Alertas locais não significam e-mail/push entregues.
+
+Configuração (ADM): intervalo, limite e calibração. A API exige chave de controle
+para gravar. Os valores são persistidos e recarregados pelo coletor. Troca de
+fonte de aquisição exige reiniciar o coletor.
+
+Recursos (ADM): contas do protótipo local. Não sincronizadas com Firebase.
+
+Análise IA (ADM): upload PNG/JPEG, processamento pelo modelo real, máscara,
+sobreposição, tempo de inferência, área de água, nível quando válido e registro
+no histórico. Permite baixar relatório JSON e máscara PNG. A máscara usa azul
+para água, verde para vegetação, marrom para margem e escuro para fundo.
+
+4. IA E CALIBRAÇÃO
+
+ia/inference.py:
+- load_image: valida limite de tamanho, corrige orientação EXIF e converte para RGB.
+- resize_input: redimensiona por bilinear para 256 x 256 e normaliza por 255;
+  a equivalência com tf.image.resize foi conferida em teste numérico.
+- Segmenter: carrega o TFLite uma vez por instância e executa inferência protegida
+  por trava. Prefere LiteRT; permite TensorFlow como alternativa.
+- estimate: aplica argmax nas quatro classes e procura a superfície da água na
+  região configurada, com mínimo de confiança e continuidade vertical.
+- analyze: produz dados da análise, cópia PNG de entrada, máscara e sobreposição.
+
+ia/calibration.py valida coordenadas e limites. O plano é sempre 256 x 256.
+A fórmula é nível_cm = nível_referência_cm + (Y_referência - Y_superfície) / escala.
+Como Y cresce para baixo, a subida da superfície aumenta o nível calculado.
+A escala deve vir de uma régua ou referência física, com a mesma perspectiva.
+
+A análise rejeita ausência de calibração confirmada, água sem borda consistente,
+superfície muito irregular ou nível fora da faixa. Não cria medição/alerta nessas
+condições. O coletor registra a falha no log e no próximo heartbeat.
+
+ia/analyze.py fornece execução isolada para o painel. ia/verify.py executa o
+modelo real e testa a recusa de medir sem calibração. O notebook original de
+treinamento não foi modificado e não é executado pelo painel/coletor.
+
+5. COLETOR E API
+
+raspberry/configuration.py: lê configuração relativa ao arquivo e valida controles.
+raspberry/vision_source.py: obtém arquivos locais em sequência ou captura Picamera2.
+Arquivos são repetidos após o fim da pasta; seus timestamps representam execução,
+não captura histórica. A câmera permanece sem interface gráfica.
+raspberry/main.py: agenda coleta, grava resultado e tenta sincronizar; mantém
+compatibilidade com a fonte synthetic usada nos testes anteriores.
+raspberry/storage.py: persiste medições, estado dos alertas e metadados. A migração
+adiciona extra_json sem apagar medições existentes.
+raspberry/sync.py: envia pendências e só confirma após resposta correspondente ao
+ID e dispositivo. O coletor tenta reenviar durante a espera entre coletas.
+raspberry/heartbeat.py: sinal de atividade independente da coleta, temperatura,
+fila, espaço, parâmetros, fonte e último sucesso/erro.
+raspberry/retention.py: remove PNGs locais antigos somente se enviados; mantém
+registros e alertas. Máscaras incorporadas ao banco não entram nessa limpeza.
+
+backend/server.py: API HTTP local, SQLite, recepção idempotente e leitura de
+imagens/máscaras. Rotas: /health, /readings, /image, /mask, /configuration e
+/heartbeat. Metadados da IA e consistência entre nível e calibração são validados.
+Envios de IA exigem a chave de controle quando a API possui configuração habilitada.
+backend/config_store.py: grava configuração de forma atômica e usa revisão para
+evitar sobrescrever alterações concorrentes.
+
+6. FILA DO PAINEL E ARMAZENAMENTO
+
+painel/services/vision.py executa a IA em processo separado, para o painel não
+precisar importar TensorFlow em cada atualização. O resultado fica na sessão até
+ser registrado. Registrar grava uma fila SQLite no Windows antes de tentar enviar.
+A mesma análise não é duplicada se o botão for pressionado novamente.
+
+Sem API, a fila permanece local. O botão Enviar pendências tenta novamente. Nesta
+entrega, uploads Windows não têm agendador nem limpeza automática. A sincronização
+periódica da Raspberry continua independente a cada 15 segundos.
+
+Modelo: ia/unet_iarah_model.tflite.
+Bancada: runtime/local/received.sqlite3 e runtime/local/config.json.
+Uploads: runtime/ia/monitoramento.sqlite3 e runtime/ia/images/.
+Raspberry: raspberry/runtime/monitoramento.sqlite3 e raspberry/runtime/images/.
+API Raspberry: backend/runtime/received.sqlite3.
+
+O histórico guarda cópias RGB PNG reduzidas a até 512 pixels no maior eixo,
+máscaras 256 x 256, calibração e SHA-256 do modelo. Preserve também as imagens
+originais fora desse fluxo para o dataset e a avaliação científica.
+
+7. OPERAÇÃO E TESTES
+
+deploy/local.py inicia API e painel locais e encerra seus próprios processos.
+deploy/controle.py mantém o menu de operação dos serviços da Raspberry.
+deploy/backup.py gera e verifica backup SQLite e imagens pendentes do coletor.
+deploy/verificar.py executa as suítes com os diretórios de importação corretos.
+
+Os testes cobrem persistência, alertas, falhas, reenvio sem duplicação, permissões,
+calibração, máscara e registro/exibição pela API. O teste do modelo real comprova
+execução e pré-processamento; não comprova acurácia no mundo físico.
+
+8. SITUAÇÃO DO TCC
+
+A integração local está implementada. Ainda faltam configuração do Firebase,
+notificações externas, instalação/benchmark da IA na Raspberry, câmera física,
+coleta anotada, calibração com régua e validação das metas de erro, IoU, latência
+e disponibilidade. Não é correto apresentar essas metas como resultados obtidos.
+
+Detalhes de execução: docs/INTEGRACAO_IA.md.
+Matriz dos requisitos e evidências: docs/ENTREGA_TCC.md.

@@ -1,0 +1,18 @@
+[Unit]
+Description=Monitoramento de enchentes - api
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=usuario
+WorkingDirectory=/home/usuario/monitoramento_enchentes
+ExecStart=/home/usuario/monitoramento_enchentes/.venv/bin/python -u /home/usuario/monitoramento_enchentes/backend/server.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

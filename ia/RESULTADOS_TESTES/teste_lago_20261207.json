@@ -1,0 +1,86 @@
+{
+  "teste": "Teste com conjunto de dados previamente disponível: lago com régua (Zenodo 10812125)",
+  "conjunto": {
+    "referencia": "FANG, C.; DUAN, K. An adaptive segment anything model for water level measurement with staff gauge images: staff gauge images and in-situ water levels. Zenodo, 2024. DOI 10.5281/zenodo.10812125",
+    "licenca": "CC BY 4.0",
+    "arquivo": "SAM_water_level_Dataset.zip",
+    "md5": "964acdafc958b2b95f1e5092ad8d2d6a",
+    "resolucao": [
+      3840,
+      2160
+    ],
+    "nivel_referencia": "leitura manual da régua em cada imagem (planilha In-situ & simulated water levels.xlsx, coluna Gauge water level)"
+  },
+  "selecao": {
+    "teste": "23 imagens de 02/07/2023, 08:11 a 19:11, a cada 30 min (ia/teste_lago/niveis_referencia.csv)",
+    "calibracao": "P23070113112310.jpg, 01/07/2023 13:11, régua 160,0 cm (fora do cálculo do erro)"
+  },
+  "calibracao_plano_256": {
+    "pixels_per_cm": 1.081,
+    "reference_y": 183.6,
+    "reference_level_cm": 162.2,
+    "roi": [
+      122,
+      120,
+      132,
+      230
+    ],
+    "min_confidence": 0.55,
+    "origem": "escala pelas marcas da régua (topo dos blocos 9 e 5, 40 cm, 9,1 px/cm na foto); linha de referência na face do bloco da régua; +2,2 cm de correção obtidos só na imagem de calibração (estimado 157,78 cm para 160,0 cm)",
+    "resolucao": "91 px a cada 10 cm na foto; 10,8 px a cada 10 cm no plano 256 x 256 (mínimo do teste de resolução: 6,1 px no plano)"
+  },
+  "execucao": {
+    "data": "2026-12-07",
+    "dispositivo": "Raspberry Pi 4, coletor com fonte de arquivos (teste_lago.py executar), uma imagem a cada ~69 s",
+    "modelo": "unet_iarah_resnet_final.tflite",
+    "limite_cm": 170.0,
+    "histerese_cm": 10,
+    "device_id_nuvem": "pi-campo-01",
+    "cadeia": "coletor -> API local -> API na nuvem -> Realtime Database -> e-mail",
+    "resultado_csv": "ia/RESULTADOS_TESTES/teste_lago_20261207.csv"
+  },
+  "erro_nivel_cm": {
+    "superficie_agitada_imagens_1_a_17": {
+      "validas": 17,
+      "erro_medio_absoluto": 1.77,
+      "erro_maximo": 4.2,
+      "vies_medio": -1.61
+    },
+    "agua_parada_reflexo_imagens_18_a_22": {
+      "validas": 5,
+      "erro_medio_absoluto": 12.2,
+      "erro_maximo": 17.6
+    },
+    "total": {
+      "validas": 22,
+      "imagens": 23,
+      "erro_medio_absoluto": 4.14,
+      "erro_maximo": 17.6
+    },
+    "imagem_23": "recusada: superfície de água não encontrada na região analisada (18,0% de água)"
+  },
+  "alertas": {
+    "alerta": {
+      "imagem": 4,
+      "nivel_estimado_cm": 171.1,
+      "nivel_regua_cm": 172.8,
+      "processamento": "2026-12-07T09:42:57-03:00",
+      "email_date": "2026-12-07T09:43:19-03:00",
+      "tempo_s": 22
+    },
+    "normalizacao": {
+      "imagem": 17,
+      "nivel_estimado_cm": 160.0,
+      "nivel_regua_cm": 162.8,
+      "processamento": "2026-12-07T09:57:56-03:00",
+      "email_date": "2026-12-07T09:58:12-03:00",
+      "tempo_s": 16,
+      "pela_regua_seria_imagem": 20
+    }
+  },
+  "observacoes": [
+    "O horário de processamento é o início do processamento do arquivo no Raspberry Pi, não a hora original da foto.",
+    "O horário do e-mail é o campo Date da mensagem (04:43:19 e 04:58:12 -0800).",
+    "As medições ficaram no histórico de pi-campo-01, marcadas como processamento de arquivo (aquisição images)."
+  ]
+}

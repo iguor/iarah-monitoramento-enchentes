@@ -1,0 +1,24 @@
+ordem,arquivo,data_hora_imagem,nivel_regua_cm,processado_em,log
+1,P23070208112210.jpg,02/07/2023 08:11,161.4,2026-12-07T09:39:29,Nível 157.2 cm | imagem images/20e5c60f81324c5e80fac2a2d72e28dd.png | novo alerta: False / Registros enviados: 1
+2,P23070208412210.jpg,02/07/2023 08:41,162.8,2026-12-07T09:40:38,Nível 161.4 cm | imagem images/1e2f21d9293f436e8b4f74549ee0436e.png | novo alerta: False / Registros enviados: 1
+3,P23070209112210.jpg,02/07/2023 09:11,166,2026-12-07T09:41:48,Nível 164.6 cm | imagem images/0372ded152bb42009f943b019ad31ed8.png | novo alerta: False / Registros enviados: 1
+4,P23070209412210.jpg,02/07/2023 09:41,172.8,2026-12-07T09:42:57,Nível 171.1 cm | imagem images/403c15ed8fee48eba01844dbd1174e54.png | novo alerta: True / Registros enviados: 1
+5,P23070210112210.jpg,02/07/2023 10:11,175.2,2026-12-07T09:44:06,Nível 176.6 cm | imagem images/f0ac639e4bad41b093fa0ffe4aeb4f8c.png | novo alerta: False / Registros enviados: 1
+6,P23070210412210.jpg,02/07/2023 10:41,175,2026-12-07T09:45:15,Nível 173.9 cm | imagem images/3e4d4fbc3878444d92ca421850f5e1a3.png | novo alerta: False / Registros enviados: 1
+7,P23070211112210.jpg,02/07/2023 11:11,173.2,2026-12-07T09:46:24,Nível 171.1 cm | imagem images/530aaa23533e4271933c618d42d7afd0.png | novo alerta: False / Registros enviados: 1
+8,P23070211412110.jpg,02/07/2023 11:41,172.8,2026-12-07T09:47:33,Nível 169.7 cm | imagem images/50332ab471e041dcbc0f289eed9ae593.png | novo alerta: False / Registros enviados: 1
+9,P23070212112210.jpg,02/07/2023 12:11,172.7,2026-12-07T09:48:43,Nível 171.1 cm | imagem images/eff43738b65e408e866de3a78487e7f7.png | novo alerta: False / Registros enviados: 1
+10,P23070212412210.jpg,02/07/2023 12:41,171.5,2026-12-07T09:49:52,Nível 171.1 cm | imagem images/67540337895c4d14b7e247c6e4adfc65.png | novo alerta: False / Registros enviados: 1
+11,P23070213112210.jpg,02/07/2023 13:11,170.7,2026-12-07T09:51:01,Nível 169.2 cm | imagem images/8d4c99d0e5ea4e9cb78deabdb9bad78a.png | novo alerta: False / Registros enviados: 1
+12,P23070213412210.jpg,02/07/2023 13:41,169.8,2026-12-07T09:52:10,Nível 168.3 cm | imagem images/c0d2ca2523e64ccfac47dae683d43cfd.png | novo alerta: False / Registros enviados: 1
+13,P23070214112210.jpg,02/07/2023 14:11,168.5,2026-12-07T09:53:19,Nível 166.9 cm | imagem images/d458e7fc46f24b9dbeff33581de34092.png | novo alerta: False / Registros enviados: 1
+14,P23070214412110.jpg,02/07/2023 14:41,168,2026-12-07T09:54:29,Nível 166.5 cm | imagem images/adf50abd82c04cd8b0edf944847e63ff.png | novo alerta: False / Registros enviados: 1
+15,P23070215112110.jpg,02/07/2023 15:11,166.8,2026-12-07T09:55:38,Nível 166.0 cm | imagem images/f6b515c5affa47e584c797aa9789256e.png | novo alerta: False / Registros enviados: 1
+16,P23070215412210.jpg,02/07/2023 15:41,164.8,2026-12-07T09:56:47,Nível 162.8 cm | imagem images/d6d8d437bbc14481b11ea06c6a8bc348.png | novo alerta: False / Registros enviados: 1
+17,P23070216112210.jpg,02/07/2023 16:11,162.8,2026-12-07T09:57:56,Nível 160.0 cm | imagem images/5bc892945d294ae49828738605fa30fa.png | novo alerta: False / Registros enviados: 1
+18,P23070216412110.jpg,02/07/2023 16:41,161.3,2026-12-07T09:59:05,Nível 154.0 cm | imagem images/7946268bf40344dfa868563752b69df8.png | novo alerta: False / Registros enviados: 1
+19,P23070217112210.jpg,02/07/2023 17:11,160.2,2026-12-07T10:00:14,Nível 144.3 cm | imagem images/97a4b5118cdf4584881b7a5119a79922.png | novo alerta: False / Registros enviados: 1
+20,P23070217412210.jpg,02/07/2023 17:41,159.5,2026-12-07T10:01:24,Nível 141.9 cm | imagem images/ec9138b19892458588d48fd25a703a72.png | novo alerta: False / Registros enviados: 1
+21,P23070218112110.jpg,02/07/2023 18:11,159.3,2026-12-07T10:02:33,Nível 144.3 cm | imagem images/82bbd0a8a740422cab7d77ca5b41670b.png | novo alerta: False / Registros enviados: 1
+22,P23070218412110.jpg,02/07/2023 18:41,158.7,2026-12-07T10:03:42,Nível 153.5 cm | imagem images/4f2e8ab37b9b43ba8db1e2c9ce44bde0.png | novo alerta: False / Registros enviados: 1
+23,P23070219112210.jpg,02/07/2023 19:11,158.1,2026-12-07T10:04:51,Segmentação salva | origem images | água 18.0% | Não foi encontrada uma superfície de água consistente na região selecionada. / Registros enviados: 0
