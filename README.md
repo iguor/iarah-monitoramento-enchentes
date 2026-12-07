@@ -40,7 +40,7 @@ Para usar o Firebase, a API na nuvem e o Raspberry Pi, siga o manual técnico. O
 ## Dados e licenças de terceiros
 
 - **Modelo:** os pesos em TFLite estão em `ia/`. O modelo foi treinado com 320 imagens anotadas de quatro bases públicas; as imagens não estão neste repositório. Veja `ia/DADOS.md`.
-- **Máscaras:** `ia/Masks_Convert/` traz as máscaras reanotadas pelos autores para 109 imagens do LuFI-RiverSnap, sob a licença CC BY-NC-SA 4.0 da base original.
+- **Máscaras e divisão:** `ia/Masks_Convert/` traz as máscaras anotadas pelos autores para 312 das 320 imagens, e `ia/RESULTADOS_TESTES/` traz as listas de treino e validação e o histórico do treinamento do modelo final. Licenças em `ia/DADOS.md`.
 - **Teste com imagens de um lago:** `ia/teste_lago/` usa o conjunto de FANG e DUAN (2024), Zenodo, DOI 10.5281/zenodo.10812125, licença CC BY 4.0.
 
 ## Segurança
