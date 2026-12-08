@@ -1,7 +1,7 @@
 """Calibração marcada nas coordenadas da foto original e convertida para o plano 256 × 256 da IA.
 
 Sem Streamlit (só biblioteca padrão; o PIL é importado apenas em `desenhar`), para ser reaproveitada no
-reprocessamento offline dos originais (item 11 do docs/PENDENCIAS.md). O resultado segue o contrato de
+reprocessamento offline dos originais. O resultado segue o contrato de
 ia/calibration.py (mesmo formato gravado em configuracoes/{d}/calibration): a Pi não muda.
 
 Conversão alinhada a ia/inference.resize_pixels (a foto inteira vai a 256 × 256 sem manter a proporção, por

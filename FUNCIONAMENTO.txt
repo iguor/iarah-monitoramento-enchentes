@@ -150,4 +150,3 @@ coleta anotada, calibração com régua e validação das metas de erro, IoU, la
 e disponibilidade. Não é correto apresentar essas metas como resultados obtidos.
 
 Detalhes de execução: docs/INTEGRACAO_IA.md.
-Matriz dos requisitos e evidências: docs/ENTREGA_TCC.md.

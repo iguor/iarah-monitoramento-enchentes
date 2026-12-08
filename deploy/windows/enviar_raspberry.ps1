@@ -24,7 +24,7 @@ foreach ($nome in 'unet_iarah_resnet_final','unet_iarah_model') {
     if ($contrato.sha256 -notmatch '^[0-9a-f]{64}$') {throw "SHA-256 inválido no contrato ia/$nome.json."}
     if ($ComModelo) {
         $modelo=Join-Path $projectRoot "ia/$nome.tflite"
-        if (-not (Test-Path -LiteralPath $modelo)) {throw "Modelo ia/$nome.tflite ausente no Windows (ver CLAUDE.md)."}
+        if (-not (Test-Path -LiteralPath $modelo)) {throw "Modelo ia/$nome.tflite ausente no Windows (ver o Manual Técnico, em docs/manuais)."}
         if ((Get-FileHash -Algorithm SHA256 -LiteralPath $modelo).Hash.ToLower() -ne $contrato.sha256) {throw "SHA-256 de ia/$nome.tflite não confere com o contrato."}
         Invoke-Checked 'scp' @($modelo,"${Destino}:~/monitoramento_enchentes/ia/$nome.tflite.part")
         Invoke-Checked 'ssh' @($Destino,"cd ~/monitoramento_enchentes/ia && echo '$($contrato.sha256)  $nome.tflite.part' | sha256sum -c --quiet && mv $nome.tflite.part $nome.tflite")

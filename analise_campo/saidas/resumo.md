@@ -31,7 +31,7 @@ Análise de 24/11/2026, feita só com leituras do Firebase (Realtime Database), 
 
 - **Troca para 120 s:** aplicada às **12:16:47** de 14/11 (evento `config_aplicada`), e não às ~12:09.
 - **Lacuna maior que 5 min:** só uma, **19/11 de 21:36:45 a 21:42:14 (5,5 min)**, depois de um reinício (evento `reinicio_sincronizador` às 21:35:15).
-- **Capturas perdidas isoladas:** 5, com intervalo de 240 a 245 s em vez de 120 s, em 18/11 ~20:02, 19/11 ~01:22, 19/11 ~06:10, 21/11 ~14:46 e 21/11 ~15:00. Nenhuma gerou evento e a causa não foi verificada. Hoje a falha de câmera não vira evento (item 5 do PENDENCIAS), então os dados não permitem distinguir entre as causas possíveis.
+- **Capturas perdidas isoladas:** 5, com intervalo de 240 a 245 s em vez de 120 s, em 18/11 ~20:02, 19/11 ~01:22, 19/11 ~06:10, 21/11 ~14:46 e 21/11 ~15:00. Nenhuma gerou evento e a causa não foi verificada. Hoje a falha de câmera não vira evento, então os dados não permitem distinguir entre as causas possíveis.
 - **Fim do período:** entre a última captura (17:36:19) e o desligamento (17:50) não há captura registrada. A causa não foi verificada.
 
 ### Queda de conexão de 15/11

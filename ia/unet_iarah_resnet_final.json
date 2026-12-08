@@ -6,5 +6,5 @@
   "input_scale": "0-255",
   "preprocess_embutido": true,
   "classes": ["Fundo", "Vegetação", "Margem", "Água"],
-  "observacao": "Entrada RGB de 0 a 255; o preprocess_input da ResNet50 (RGB->BGR e média do ImageNet) está dentro do modelo e NÃO deve ser aplicado de novo. O .tflite fica fora do pacote padrão da Pi (enviar_raspberry.ps1 -ComModelo): ver CLAUDE.md."
+  "observacao": "Entrada RGB de 0 a 255; o preprocess_input da ResNet50 (RGB->BGR e média do ImageNet) está dentro do modelo e NÃO deve ser aplicado de novo. O .tflite fica fora do pacote padrão da Pi (enviar_raspberry.ps1 -ComModelo): ver o Manual Técnico, em docs/manuais."
 }

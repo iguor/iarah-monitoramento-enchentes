@@ -120,7 +120,6 @@ Na rede testada em 10/10, IPv4 alcançou o Google enquanto IPv6 expirou. Para es
 `/etc/gai.conf.iarah-backup`; reinicie painel e sincronizador depois do ajuste.
 Para reverter: `sudo cp /etc/gai.conf.iarah-backup /etc/gai.conf` e reinicie os serviços.
 
-A [avaliação do TCC](AVALIACAO_TCC.md) distingue implementações, evidências e pendências.
 
 Referências: [deploy Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy),
 [Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management),

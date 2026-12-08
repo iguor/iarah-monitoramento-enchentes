@@ -2,7 +2,7 @@
 
 No boot sem internet, o systemd-timesyncd parte do último horário salvo (mtime de
 /var/lib/systemd/timesync/clock), que pode estar minutos ou horas atrasado. Em 10/11/2026 23:20 o
-journal do boot começou em 23:15:56 e o acerto veio 38 s depois do boot (ia/ALTERACOES_2026-10-16.md).
+journal do boot começou em 23:15:56 e o acerto veio 38 s depois do boot.
 
 Regra do coletor (versão simples): só na primeira captura depois que o processo inicia, esperar até
 ESPERA_BOOT_S pelo acerto; se não vier, capturar assim mesmo com horario_confiavel=False. A agenda de
